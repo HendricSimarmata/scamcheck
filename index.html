@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamCheck — Cek Pesan Mencurigakan</title>
+<meta name="description" content="Privacy-first, on-device risk analysis for suspicious SMS, WhatsApp, and email messages in Indonesian and English.">
+<style>
+:root{--bg:#07111f;--panel:#0e1d33;--panel2:#12263f;--ink:#eef6ff;--muted:#a9bfd6;--line:#24425f;--teal:#2dd4bf;--blue:#38bdf8;--amber:#fbbf24;--red:#fb7185;--green:#34d399;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#164e63 0,transparent 55%),radial-gradient(800px 500px at 95% 0,#312e81 0,transparent 50%),var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}button,textarea{font:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 56px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:34px}.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.02em}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--blue));color:#04202b;font-size:24px;box-shadow:0 12px 30px #0ea5e955}.pill{border:1px solid var(--line);background:#0b1b2ecc;color:var(--muted);padding:8px 12px;border-radius:999px;font-size:.9rem}.pill b{color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:end;margin-bottom:24px}h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:.98;margin:0 0 16px;letter-spacing:-.04em}h1 span{background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}.lede{color:var(--muted);font-size:1.12rem;max-width:680px;margin:0}.trust{display:grid;gap:10px}.trust div{background:#0b1b2eb8;border:1px solid var(--line);border-radius:16px;padding:13px 15px;color:var(--muted)}.trust b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 24px 60px #0008}h2{margin:0 0 8px;font-size:1.35rem}.sub{color:var(--muted);margin:0 0 16px}label{font-weight:800;display:block;margin-bottom:8px}textarea{width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:16px;background:#061527;color:var(--ink);padding:16px;outline:none}textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px #2dd4bf2b}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 2px 16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:900;cursor:pointer;transition:.18s transform,.18s filter}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,var(--teal),var(--blue));color:#03202c}.ghost{background:#0a1a2e;color:var(--ink);border:1px solid var(--line)}.samples{margin-top:20px}.samples p{color:var(--muted);margin:0 0 10px;font-weight:700}.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sample{text-align:left;background:#081a2e;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:11px 12px;cursor:pointer}.sample:hover{border-color:var(--teal);color:var(--ink)}.sample b{display:block;color:var(--ink);font-size:.95rem}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}.score-row{display:flex;gap:18px;align-items:center}.gauge{--p:0;width:132px;height:132px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--green)) calc(var(--p)*1%),#1e3a55 0);position:relative}.gauge:before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--panel)}.gauge div{position:relative;text-align:center}.gauge strong{font-size:2.15rem;line-height:1}.gauge small{display:block;color:var(--muted)}.verdict{font-size:1.55rem;font-weight:950;margin:0}.explain{color:var(--muted);margin:6px 0 0}.bar{height:10px;background:#1e3a55;border-radius:999px;overflow:hidden;margin:18px 0}.bar i{display:block;height:100%;width:0;background:var(--c,var(--green));transition:width .5s ease}
+.signals{display:grid;gap:10px;margin:16px 0}.signal{border:1px solid var(--line);border-left:5px solid var(--amber);background:#081a2e;border-radius:14px;padding:12px 14px}.signal.high{border-left-color:var(--red)}.signal b{display:flex;justify-content:space-between;gap:12px}.signal span{color:var(--muted);font-size:.92rem}.signal code{color:#fde68a;background:#451a03;padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}.safe{border:1px solid #14532d;background:#052e22;border-radius:16px;padding:15px 17px}.safe h3{margin:0 0 8px}.safe ul{margin:0;padding-left:20px;color:#bbf7d0}.highlight{white-space:pre-wrap;overflow-wrap:anywhere;background:#061527;border:1px solid var(--line);border-radius:14px;padding:14px;color:#dbeafe}.highlight mark{background:#7f1d1d;color:#fff;padding:0 3px;border-radius:4px}.disclaimer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);margin-top:22px;padding-top:16px}footer{color:var(--muted);text-align:center;margin-top:28px;font-size:.92rem}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#ecfeff;color:#083344;padding:12px 18px;border-radius:999px;font-weight:900;transition:.25s;z-index:5}.toast.show{transform:translate(-50%,0)}
+@media(max-width:850px){.hero,.grid{grid-template-columns:1fr}header{align-items:flex-start}.pill{display:none}.sample-grid{grid-template-columns:1fr}.score-row{align-items:flex-start}.gauge{width:108px;height:108px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true">🛡️</div><div>ScamCheck<br><small style="color:var(--muted)">AI + Cybersecurity</small></div></div>
+  <div class="pill"><b>100% on-device</b> · no API key · no message leaves this browser</div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Before you click,<br><span>check the message.</span></h1>
+    <p class="lede">Paste a suspicious SMS, WhatsApp, or email in Indonesian or English. ScamCheck highlights the pressure tactics and impersonation signals scammers rely on — privately, offline, in plain language.</p>
+  </div>
+  <div class="trust" aria-label="Privacy promises">
+    <div><b>Private by design</b><br>Analysis runs locally in JavaScript. Nothing is uploaded.</div>
+    <div><b>Transparent, not magic</b><br>Every point in the score comes from a signal you can inspect.</div>
+    <div><b>Built for real messages</b><br>OTP theft, fake couriers, prize scams, bank impersonation, and more.</div>
+  </div>
+</section>
+
+<main class="grid">
+<section class="card" aria-labelledby="input-title">
+  <h2 id="input-title">1. Paste the message</h2>
+  <p class="sub">Remove names or account numbers first if you wish. ScamCheck never needs them.</p>
+  <label for="message">Suspicious message</label>
+  <textarea id="message" maxlength="5000" placeholder="Example: Selamat! Anda memenangkan hadiah Rp50 juta. Klaim sekarang dan kirim kode OTP Anda…"></textarea>
+  <div class="meta"><span>Indonesian + English supported</span><span id="count">0 / 5000</span></div>
+  <div class="actions">
+    <button class="btn primary" id="analyze">Analyze risk</button>
+    <button class="btn ghost" id="clear">Clear</button>
+  </div>
+  <div class="samples">
+    <p>Try a demo sample:</p>
+    <div class="sample-grid" id="samples"></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="result-title" aria-live="polite">
+  <h2 id="result-title">2. Understand the risk</h2>
+  <p class="sub">A high score means “stop and verify through an official channel,” not “panic.”</p>
+  <div id="result"><div class="empty">Your risk score, highlighted red flags, explanation, and safe next steps will appear here.</div></div>
+  <div class="actions" style="margin-top:16px">
+    <button class="btn ghost" id="copy" disabled>Copy verdict</button>
+  </div>
+  <p class="disclaimer"><strong>Disclaimer:</strong> ScamCheck is an educational risk checker, not a guarantee. A low score does not prove a message is safe, and a high score does not prove a crime. Never share OTPs, PINs, or passwords. Verify using the official app, website, or phone number you already trust — not contact details inside the suspicious message.</p>
+</section>
+</main>
+<footer>ScamCheck · Built during ForgeHacks December 2026 · Works offline after this file is opened</footer>
+</div>
+<div class="toast" id="toast">Verdict copied</div>
+
+<script>
+"use strict";
+/*
+ScamCheck classifier
+Transparent weighted risk model. It does not call an LLM or any network API.
+Each rule contributes evidence points; combinations that are especially
+dangerous (for example, impersonation + OTP request) receive a bonus.
+*/
+const RULES = [
+ {id:"otp",label:"Requests an OTP, PIN, password, or verification code",points:34,severity:"high",
+  patterns:[/\b(otp|kode verifikasi|kode otp|verification code|one[- ]time (?:code|password)|pin|password|kata sandi)\b/i],
+  why:"Legitimate banks and platforms should never ask you to send these secrets. Sharing one can hand over your account."},
+ {id:"money",label:"Asks you to transfer money or pay a fee",points:24,severity:"high",
+  patterns:[/\b(transfer|kirim uang|bayar|pembayaran|biaya admin|deposit|top ?up|send money|wire|payment required|pay (?:a )?(?:fee|now))\b/i],
+  why:"Scams often invent a small fee to unlock a prize, parcel, refund, or account."},
+ {id:"prize",label:"Prize, lottery, giveaway, or unexpected reward",points:20,severity:"high",
+  patterns:[/\b(selamat|congratulations|menang|memenangkan|hadiah|undian|lottery|prize|winner|giveaway|reward|bonus tunai|cash prize)\b/i],
+  why:"Unexpected winnings are a classic hook, especially when you never entered a contest."},
+ {id:"urgency",label:"Urgency or threat of immediate loss",points:16,severity:"medium",
+  patterns:[/\b(segera|sekarang juga|hari ini juga|dalam \d+ (?:menit|jam)|terakhir|urgent|immediately|act now|expires? (?:today|soon)|account (?:will be )?(?:closed|blocked|suspended)|akun (?:anda )?(?:akan )?(?:diblokir|ditutup|dinonaktifkan)|jangan sampai terlambat)\b/i],
+  why:"Pressure stops you from pausing and checking. Real organizations usually give a safer verification path."},
+ {id:"impersonation",label:"Claims to represent a bank, government, courier, or platform",points:14,severity:"medium",
+  patterns:[/\b(bank|bri|bca|mandiri|bni|btn|dana|ovo|gopay|shopeepay|bea cukai|pajak|polisi|kominfo|bpjs|jne|j&t|sicepat|anteraja|pos indonesia|kurir|courier|customs|irs|government|whatsapp|telegram|instagram|facebook|meta|google|apple|microsoft|amazon|netflix)\b/i],
+  why:"A familiar name proves nothing in a message. Sender names and logos can be copied."},
+ {id:"link",label:"Contains a link",points:10,severity:"medium",
+  patterns:[/https?:\/\/[^\s]+|www\.[^\s]+|\b[a-z0-9-]+\.(?:com|net|org|id|xyz|top|click|site|online|info|live|shop|store|vip|buzz|icu|monster|rest|quest)\b(?:\/[^\s]*)?/i],
+  why:"Links can lead to a convincing fake login or payment page. Type the official address yourself instead."},
+ {id:"shortener",label:"Uses a shortened or obscure link",points:18,severity:"high",
+  patterns:[/\b(?:bit\.ly|tinyurl\.com|t\.co|rb\.gy|cutt\.ly|shorturl\.at|s\.id|lynk\.id|wa\.me|t\.me)\/[^\s]+/i],
+  why:"Shorteners hide the real destination, making a fake site harder to spot before tapping."},
+ {id:"too-good",label:"Too-good-to-be-true offer or guaranteed profit",points:18,severity:"high",
+  patterns:[/\b(gratis|free money|uang gratis|penghasilan|keuntungan pasti|dijamin untung|guaranteed (?:profit|income)|double your money|investasi pasti|kerja (?:online )?(?:mudah|dari rumah)|passive income|rp\s?\d+(?:[.,]\d+)?\s?(?:juta|jt|miliar|m)\b)/i],
+  why:"Guaranteed money with little effort is bait. Legitimate income and investments carry conditions and risk."},
+ {id:"secrecy",label:"Asks for secrecy or to move to another chat",points:14,severity:"medium",
+  patterns:[/\b(rahasia|jangan (?:bilang|cerita|beri tahu)|keep (?:this )?secret|don'?t tell|hubungi (?:admin|kami) (?:via|di) (?:whatsapp|telegram)|chat admin|nomor admin)\b/i],
+  why:"Isolation prevents family, bank staff, or friends from spotting the scam."},
+ {id:"personal-data",label:"Requests identity or account details",points:20,severity:"high",
+  patterns:[/\b(nik|nomor ktp|ktp|nomor rekening|rekening|nomor kartu|card number|cvv|tanggal lahir|date of birth|foto ktp|selfie|data pribadi|personal (?:data|information)|account number)\b/i],
+  why:"Identity details can be reused for account takeover, loans, or further impersonation."},
+ {id:"attachment",label:"Pushes an attachment, APK, or app install",points:22,severity:"high",
+  patterns:[/\b(apk|unduh aplikasi|download (?:the )?app|install aplikasi|file terlampir|attachment|buka file|klik file)\b/i],
+  why:"Malicious apps and files can steal messages, contacts, banking access, and OTPs."},
+ {id:"account-problem",label:"Claims an account, parcel, or transaction problem",points:12,severity:"medium",
+  patterns:[/\b(transaksi (?:mencurigakan|gagal|tertunda)|paket (?:tertahan|bermasalah|gagal)|account (?:problem|locked|limited)|suspicious (?:activity|transaction)|delivery (?:failed|problem)|verifikasi akun|verify your account|update (?:your )?account|perbarui data)\b/i],
+  why:"A fake problem creates a reason to click, log in, or pay before checking the official app."},
+ {id:"grammar-pressure",label:"Excessive shouting, symbols, or pressure formatting",points:6,severity:"low",
+  patterns:[/!{3,}|\*{2,}|[A-Z]{12,}/],
+  why:"Heavy pressure formatting is weak evidence alone, but it often accompanies scam scripts."}
+];
+
+const SAMPLES = [
+ {name:"🎁 Prize + OTP scam",text:"SELAMAT! Anda memenangkan hadiah undian Rp50 juta dari Bank BRI. Klaim sekarang juga sebelum hangus hari ini. Transfer biaya admin dan kirim kode OTP Anda ke admin WhatsApp. Klik bit.ly/klaim-hadiah-resmi"},
+ {name:"📦 Fake courier fee",text:"J&T Express: Paket Anda tertahan di bea cukai. Segera bayar biaya admin melalui tautan ini agar paket dikirim hari ini: https://jne-paket-cek.xyz/bayar. Jangan sampai terlambat!"},
+ {name:"🏦 Bank impersonation",text:"Dear customer, your BCA account will be blocked today due to suspicious activity. Verify your account immediately and enter your password and verification code at www.bca-secure-login.click"},
+ {name:"💸 Guaranteed income",text:"Kerja online mudah dari rumah, penghasilan Rp5 juta per minggu, keuntungan pasti dan dijamin untung. Deposit awal kecil saja, chat admin Telegram sekarang, jangan bilang siapa-siapa."},
+ {name:"✅ Legit appointment",text:"Halo, ini pengingat janji kontrol Anda besok pukul 10.00 di Klinik Sehat. Silakan datang 15 menit lebih awal dan bawa kartu berobat. Untuk mengubah jadwal, hubungi nomor klinik pada kartu Anda."},
+ {name:"✅ Legit delivery update",text:"Your package is out for delivery and should arrive today between 2 PM and 5 PM. You can check the status in the official shopping app where you placed the order."},
+ {name:"✅ Family message",text:"Halo Bu, aku sudah sampai rumah. Nanti malam aku telepon ya. Jangan lupa makan dan minum obat setelah makan malam."},
+ {name:"⚠️ Suspicious job offer",text:"Congratulations, you were selected for a remote job with guaranteed income. Send your ID card photo and bank account number today to receive your first payment."}
+];
+
+function findMatches(text, patterns){
+  const found=[];
+  for(const pattern of patterns){
+    const flags=pattern.flags.includes("g")?pattern.flags:pattern.flags+"g";
+    const re=new RegExp(pattern.source,flags);
+    let m;
+    while((m=re.exec(text))!==null){
+      found.push({text:m[0],index:m.index});
+      if(m[0].length===0) re.lastIndex++;
+      if(found.length>=5) break;
+    }
+  }
+  return found;
+}
+
+function analyzeMessage(raw){
+  const text=String(raw||"").trim();
+  if(!text) return {score:0,level:"empty",verdict:"Paste a message first",explanation:"There is nothing to analyze yet.",signals:[],matches:[],nextSteps:[]};
+
+  const signals=[]; const allMatches=[];
+  for(const rule of RULES){
+    const matches=findMatches(text,rule.patterns);
+    if(matches.length){
+      signals.push({...rule,matches});
+      matches.forEach(m=>allMatches.push({...m,ruleId:rule.id}));
+    }
+  }
+
+  let score=signals.reduce((sum,s)=>sum+s.points,0);
+  const ids=new Set(signals.map(s=>s.id));
+  const combos=[];
+  if(ids.has("otp") && (ids.has("impersonation")||ids.has("link"))) combos.push({label:"Impersonation/link combined with a secret-code request",points:12});
+  if(ids.has("prize") && ids.has("money")) combos.push({label:"Prize combined with an upfront payment",points:12});
+  if(ids.has("urgency") && ids.has("link")) combos.push({label:"Urgency combined with a clickable link",points:8});
+  if(ids.has("shortener") && ids.has("impersonation")) combos.push({label:"Trusted-name claim hidden behind a short link",points:8});
+  score+=combos.reduce((sum,c)=>sum+c.points,0);
+  score=Math.max(0,Math.min(100,Math.round(score)));
+
+  let level,verdict,explanation;
+  if(score>=70){level="high";verdict="High risk — likely a scam";explanation="Several strong scam signals appear together. Do not click, reply with secrets, install anything, or transfer money.";}
+  else if(score>=40){level="medium-high";verdict="Suspicious — verify independently";explanation="This message uses tactics commonly seen in scams. Pause and check through an official channel you find yourself.";}
+  else if(score>=18){level="caution";verdict="Use caution";explanation="A few risk signals are present. They may have an innocent explanation, but verify before acting.";}
+  else{level="low";verdict="Low risk signals found";explanation="No strong scam pattern was detected. This is not proof of safety, so still use official channels for money, passwords, and OTPs.";}
+
+  const nextSteps=[
+    "Do not share OTP, PIN, password, or verification codes with anyone.",
+    "Do not use links or phone numbers from the message. Open the official app or type the official website yourself.",
+    "Ask a trusted person to read it before paying or installing anything.",
+    "If you already clicked or paid, contact your bank/provider immediately using its official number and change affected passwords."
+  ];
+  return {score,level,verdict,explanation,signals,combos,matches:allMatches,nextSteps};
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function highlighted(text,matches){
+  const sorted=[...matches].sort((a,b)=>a.index-b.index);
+  let out="",pos=0;
+  for(const m of sorted){
+    if(m.index<pos) continue;
+    out+=escapeHtml(text.slice(pos,m.index))+"<mark>"+escapeHtml(text.slice(m.index,m.index+m.text.length))+"</mark>";
+    pos=m.index+m.text.length;
+  }
+  return out+escapeHtml(text.slice(pos));
+}
+function verdictText(text,r){
+  const flags=r.signals.map(s=>`- ${s.label} (+${s.points})`).join("\n")||"- No strong red flags detected";
+  return `ScamCheck verdict: ${r.verdict} (${r.score}/100)\n\n${r.explanation}\n\nRed flags:\n${flags}\n\nSafe next steps:\n${r.nextSteps.map(s=>"- "+s).join("\n")}\n\nChecked message:\n${text}\n\nDisclaimer: Educational risk check only; verify through official channels.`;
+}
+
+if(typeof document!=="undefined"){
+  const input=document.querySelector("#message"),count=document.querySelector("#count"),result=document.querySelector("#result"),copyBtn=document.querySelector("#copy"),toast=document.querySelector("#toast");
+  let lastText="",lastResult=null;
+  const samplesEl=document.querySelector("#samples");
+  SAMPLES.forEach(sample=>{
+    const b=document.createElement("button");b.className="sample";b.innerHTML=`<b>${escapeHtml(sample.name)}</b>${escapeHtml(sample.text.slice(0,72))}…`;
+    b.onclick=()=>{input.value=sample.text;updateCount();run();};
+    samplesEl.appendChild(b);
+  });
+  function updateCount(){count.textContent=`${input.value.length} / 5000`;}
+  input.addEventListener("input",updateCount);
+  function color(score){return score>=70?"var(--red)":score>=40?"var(--amber)":score>=18?"#facc15":"var(--green)";}
+  function run(){
+    lastText=input.value.trim();lastResult=analyzeMessage(lastText);const r=lastResult,c=color(r.score);
+    copyBtn.disabled=!lastText;
+    if(!lastText){result.innerHTML=`<div class="empty">Paste a message or choose a demo sample first.</div>`;return;}
+    const signalHtml=r.signals.length?r.signals.map(s=>`<div class="signal ${s.severity}"><b>${escapeHtml(s.label)} <span>+${s.points}</span></b><span>${escapeHtml(s.why)}</span><br><span>Found: ${s.matches.map(m=>`<code>${escapeHtml(m.text)}</code>`).join(" ")}</span></div>`).join(""):`<div class="signal" style="border-left-color:var(--green)"><b>No strong red flags detected</b><span>Keep using official channels for sensitive actions.</span></div>`;
+    const comboHtml=r.combos.length?`<p class="sub"><strong>Combination bonus:</strong> ${r.combos.map(c=>`${escapeHtml(c.label)} (+${c.points})`).join("; ")}</p>`:"";
+    result.innerHTML=`
+      <div class="score-row">
+        <div class="gauge" style="--p:${r.score};--c:${c}"><div><strong>${r.score}</strong><small>/ 100 risk</small></div></div>
+        <div><p class="verdict" style="color:${c}">${escapeHtml(r.verdict)}</p><p class="explain">${escapeHtml(r.explanation)}</p></div>
+      </div>
+      <div class="bar" style="--c:${c}"><i style="width:${r.score}%"></i></div>
+      ${comboHtml}
+      <h3>Highlighted message</h3><div class="highlight">${highlighted(lastText,r.matches)}</div>
+      <h3>Red-flag signals</h3><div class="signals">${signalHtml}</div>
+      <div class="safe"><h3>Safe next steps</h3><ul>${r.nextSteps.map(s=>`<li>${escapeHtml(s)}</li>`).join("")}</ul></div>`;
+  }
+  document.querySelector("#analyze").onclick=run;
+  document.querySelector("#clear").onclick=()=>{input.value="";updateCount();lastText="";lastResult=null;copyBtn.disabled=true;result.innerHTML=`<div class="empty">Your risk score, highlighted red flags, explanation, and safe next steps will appear here.</div>`;input.focus();};
+  copyBtn.onclick=async()=>{
+    if(!lastResult)return;
+    const text=verdictText(lastText,lastResult);
+    try{await navigator.clipboard.writeText(text);}catch(e){
+      const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
+    }
+    toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1800);
+  };
+  updateCount();
+}
+if(typeof module!=="undefined") module.exports={analyzeMessage,RULES,SAMPLES,verdictText};
+</script>
+</body>
+</html>
